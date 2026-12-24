@@ -1,8 +1,8 @@
 // Builds the shared header and footer on every page.
 
-const page = location.pathname.split("/").pop() || "index.html";
+const currentPage = location.pathname.split("/").pop() || "index.html";
 const navLink = (href, text) => {
-  const a = el("a", { className: "nav-link" + (page === href ? " active" : ""), href }, text);
+  const a = el("a", { className: "nav-link" + (currentPage === href ? " active" : ""), href }, text);
   return el("li", { className: "nav-item" }, a);
 };
 

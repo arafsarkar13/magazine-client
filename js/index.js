@@ -58,9 +58,10 @@ run(async () => {
       el("span", { className: "h5 mb-0 text-grad fw-bold" }, money(info.subscriptionPrice) + " / year"),
       el("a", { className: "btn btn-brand", href: "subscribe.html" }, "Subscribe"))));
 
+  select.append(new Option("All categories", ""));
   for (const c of await api("/magazines/categories"))
     select.append(new Option(c.name, c.id));
-  select.add(new Option("All categories", ""), 0);
+  select.value = "";
 
   await Promise.all([loadLatest(), loadMagazines()]);
 });
