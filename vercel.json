@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://magazine-server.vercel.app/api/:path*"
+    }
+  ]
+}
