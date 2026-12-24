@@ -36,7 +36,7 @@ function toast(message, type = "info") {
     box = el("div", { className: "toast-container position-fixed bottom-0 end-0 p-3" });
     document.body.append(box);
   }
-  const close = el("button", { type: "button", className: "btn-close btn-close-white me-2 m-auto", "aria-label": "Close" });
+  const close = el("button", { type: "button", className: "btn-close me-2 m-auto", "aria-label": "Close" });
   const t = el("div", { className: `toast align-items-center text-bg-${type}`, role: "status" },
     el("div", { className: "d-flex" }, el("div", { className: "toast-body", textContent: message }), close));
   box.append(t);
