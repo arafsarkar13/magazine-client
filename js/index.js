@@ -55,7 +55,7 @@ run(async () => {
       el("h2", { className: "h4 mb-1" }, "All-access subscription"),
       el("p", { className: "mb-0 text-muted" }, "Read every issue of every magazine, including new releases, for one year.")),
     el("div", { className: "d-flex align-items-center gap-3" },
-      el("span", { className: "h5 mb-0" }, money(info.subscriptionPrice) + " / year"),
+      el("span", { className: "h5 mb-0 text-grad fw-bold" }, money(info.subscriptionPrice) + " / year"),
       el("a", { className: "btn btn-brand", href: "subscribe.html" }, "Subscribe"))));
 
   for (const c of await api("/magazines/categories"))

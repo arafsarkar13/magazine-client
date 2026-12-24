@@ -20,7 +20,7 @@ function show() {
               onclick: () => { const next = getCart(); next.splice(index, 1); saveCart(next); show(); }
             }))))))),
     el("div", { className: "d-flex flex-wrap align-items-center gap-3 my-3" },
-      el("h2", { className: "h4 mb-0" }, "Total: " + money(total)),
+      el("h2", { className: "h4 mb-0 text-grad" }, "Total: " + money(total)),
       el("button", {
         type: "button", className: "btn btn-brand btn-lg", textContent: "Pay now",
         onclick: () => run(async () => {

@@ -31,7 +31,7 @@ run(async () => {
           subscribed
             ? el("span", { className: "badge text-bg-success fs-6" }, `Subscribed until ${new Date(access.subscribedUntil).toLocaleDateString()}`)
             : el("a", { className: "btn btn-brand btn-lg", href: "subscribe.html" }, `Subscribe — ${money(info.subscriptionPrice)} / year`),
-          issues.length ? el("span", { className: "align-self-center text-muted" }, `Issues from ${money(Math.min(...issues.map(i => i.price)))}`) : ""))));
+          issues.length ? el("span", { className: "align-self-center fw-semibold text-grad" }, `Issues from ${money(Math.min(...issues.map(i => i.price)))}`) : ""))));
 
   content.append(el("h2", { className: "section-title" }, "Issues"));
   if (!issues.length) content.append(el("p", { className: "text-muted" }, "No issues published yet."));
@@ -50,7 +50,7 @@ run(async () => {
       el("img", { src: `/api/magazines/issues/${i.id}/cover`, alt: `${m.title}: ${i.title}`, className: "cover-issue", onerror: e => e.target.remove() }),
       el("div", { className: "flex-grow-1" },
         el("div", { className: "fw-semibold" }, i.title),
-        el("div", { className: "small text-muted" }, `${money(i.price)} · ${new Date(i.publishedOn + "Z").toLocaleDateString()}`)),
+        el("div", { className: "small text-muted" }, el("span", { className: "fw-semibold text-grad" }, money(i.price)), ` · ${new Date(i.publishedOn + "Z").toLocaleDateString()}`)),
       el("div", { className: "d-flex flex-wrap" }, ...actions)));
   }
 

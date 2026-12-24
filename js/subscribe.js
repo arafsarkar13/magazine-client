@@ -16,7 +16,7 @@ run(async () => {
           el("li", {}, "Every issue of every magazine"),
           el("li", {}, "New releases included automatically"),
           el("li", {}, "Read online in your browser anytime")),
-        el("p", { className: "h4" }, money(subscriptionPrice) + " / year"),
+        el("p", { className: "h3 text-grad fw-bold" }, money(subscriptionPrice) + " / year"),
         el("button", {
           type: "button", className: "btn btn-brand btn-lg w-100", textContent: "Subscribe now",
           onclick: () => run(async () => {
