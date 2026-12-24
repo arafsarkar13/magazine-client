@@ -1,10 +1,15 @@
 // Shared helpers used by every page.
-async function api(path, method = "GET", body) {
+// anonymous = true returns null on 401 instead of sending the visitor to the login page.
+async function api(path, method = "GET", body, anonymous = false) {
   const options = { method };
   if (body instanceof FormData) options.body = body;
   else if (body) { options.body = JSON.stringify(body); options.headers = { "Content-Type": "application/json" }; }
   const res = await fetch("/api" + path, options);
-  if (res.status === 401) { location.href = "login.html"; throw new Error("Please log in."); }
+  if (res.status === 401) {
+    if (anonymous) return null;
+    location.href = "login.html";
+    throw new Error("Please log in.");
+  }
   const text = await res.text();
   if (!res.ok) throw new Error(res.headers.get("content-type")?.startsWith("text/plain") ? text : "Something went wrong (" + res.status + ").");
   return text ? JSON.parse(text) : null;
@@ -26,7 +31,7 @@ const run = async work => { try { await work(); } catch (e) { alert(e.message); 
 const getCart = () => JSON.parse(localStorage.getItem("cart") || "[]");
 function addToCart(item) {
   const cart = getCart();
-  if (!cart.some(c => c.issueId === item.issueId && c.magazineId === item.magazineId)) cart.push(item);
+  if (!cart.some(c => c.issueId === item.issueId)) cart.push(item);
   localStorage.setItem("cart", JSON.stringify(cart));
   alert("Added to cart.");
 }
