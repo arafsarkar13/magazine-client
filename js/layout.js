@@ -88,7 +88,7 @@ function buildFooter() {
         el("ul", { className: "nav flex-column" },
           item("about.html", "About"), item("contact.html", "Contact"), item("privacy.html", "Privacy"), item("terms.html", "Terms")))),
     el("hr", { className: "border-secondary my-3" }),
-    el("p", { className: "small mb-0" }, `© ${new Date().getFullYear()} Digital Magazine Store`))));
+    el("p", { className: "small mb-0" }, `© ${new Date().getFullYear()} Digital Magazine Store`)));
 }
 
 buildHeader();
