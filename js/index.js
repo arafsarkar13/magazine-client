@@ -3,6 +3,7 @@ const magazines = document.getElementById("magazines");
 const search = document.getElementById("search");
 const select = document.getElementById("category");
 const offer = document.getElementById("subscription-offer");
+const pagerBox = document.getElementById("pager");
 
 function issueCard(i) {
   return el("div", { className: "col-6 col-md-3" },
@@ -35,14 +36,17 @@ async function loadLatest() {
   if (!items.length) latest.textContent = "No issues yet.";
 }
 
+let page = 1;
+
 async function loadMagazines() {
   magazines.textContent = "Loading…";
-  const items = await api(`/magazines?search=${encodeURIComponent(search.value)}` + (select.value && `&category=${select.value}`));
-  magazines.replaceChildren(...items.map(magazineCard));
-  if (!items.length) magazines.textContent = "No magazines found. Try another search.";
+  const result = await api(`/magazines?search=${encodeURIComponent(search.value)}&page=${page}` + (select.value && `&category=${select.value}`));
+  magazines.replaceChildren(...result.items.map(magazineCard));
+  if (!result.items.length) magazines.textContent = "No magazines found. Try another search.";
+  pagerBox.replaceChildren(pager(result.page, result.pageCount, p => { page = p; run(loadMagazines); }));
 }
 
-search.oninput = select.onchange = () => run(loadMagazines);
+search.oninput = select.onchange = () => { page = 1; run(loadMagazines); };
 
 run(async () => {
   const info = await api("/magazines/info");

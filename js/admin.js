@@ -1,6 +1,6 @@
 // Admin panel: tables with modal forms. No prompts, no typing ids.
 
-let state = { categories: [], magazines: [], issues: [], users: [], report: null };
+let state = { categories: [], magazines: [], issues: [], users: null, report: null };
 
 const act = (text, fn, cls = "btn-sm btn-outline-dark") =>
   el("button", { type: "button", className: `btn ${cls} me-1`, textContent: text, onclick: () => run(fn) });
@@ -209,7 +209,7 @@ function renderUsers() {
     await load(); render();
   }, table(
     el("thead", {}, th("Name", "Email", "Role", "")),
-    el("tbody", {}, ...state.users.map(u => td(u.name, u.email, u.role,
+    el("tbody", {}, ...state.users.items.map(u => td(u.name, u.email, u.role,
       el("span", {},
         act("Edit", async () => {
           await formModal({
@@ -224,7 +224,11 @@ function renderUsers() {
         }),
         act("Delete", async () => {
           if (await confirmDialog(`Delete user "${u.name}"?`)) { await api(`/admin/users/${u.id}`, "DELETE"); await load(); render(); }
-        }, "btn-sm btn-outline-danger")))))));
+        }, "btn-sm btn-outline-danger")))))),
+    pager(state.users.page, state.users.pageCount, p => run(async () => {
+      state.users = await api(`/admin/users?page=${p}`);
+      render();
+    })));
 }
 
 // ---------- Reports ----------
@@ -243,9 +247,10 @@ function render() {
 }
 
 async function load() {
-  const [categories, magazines, users, report] = await Promise.all([
-    api("/admin/categories"), api("/magazines"), api("/admin/users"), api("/admin/reports/sales")
+  const [categories, magazinesResult, users, report] = await Promise.all([
+    api("/admin/categories"), api("/magazines?pageSize=200"), api("/admin/users"), api("/admin/reports/sales")
   ]);
+  const magazines = magazinesResult.items;
   const details = await Promise.all(magazines.map(m => api("/magazines/" + m.id)));
   state = {
     categories, magazines, users, report,

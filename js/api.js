@@ -65,6 +65,21 @@ function confirmDialog(message, confirmText = "Delete", danger = true) {
 }
 
 const getCart = () => JSON.parse(localStorage.getItem("cart") || "[]");
+
+// Prev/Next pager for paged API responses {items,total,page,pageSize,pageCount}.
+function pager(page, pageCount, onPage) {
+  if (pageCount <= 1) return "";
+  return el("nav", { className: "d-flex align-items-center gap-2 my-3", "aria-label": "Pages" },
+    el("button", {
+      type: "button", className: "btn btn-sm btn-outline-dark", textContent: "Previous",
+      disabled: page <= 1, onclick: () => onPage(page - 1)
+    }),
+    el("span", { className: "text-muted small" }, `Page ${page} of ${pageCount}`),
+    el("button", {
+      type: "button", className: "btn btn-sm btn-outline-dark", textContent: "Next",
+      disabled: page >= pageCount, onclick: () => onPage(page + 1)
+    }));
+}
 function saveCart(cart) {
   localStorage.setItem("cart", JSON.stringify(cart));
   window.dispatchEvent(new Event("cartchanged"));
