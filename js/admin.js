@@ -32,6 +32,8 @@ function formModal({ title, fields, values = {}, submitLabel = "Save", onSubmit 
     const form = el("form", {}, ...inputs);
     const formId = `form-${Date.now()}`;
     form.id = formId;
+    const submitBtn = el("button", { type: "submit", className: "btn btn-brand", textContent: submitLabel });
+    submitBtn.setAttribute("form", formId);
     const modalEl = el("div", { className: "modal fade", tabindex: "-1" },
       el("div", { className: "modal-dialog" },
         el("div", { className: "modal-content" },
@@ -41,7 +43,7 @@ function formModal({ title, fields, values = {}, submitLabel = "Save", onSubmit 
           el("div", { className: "modal-body" }, form),
           el("div", { className: "modal-footer" },
             el("button", { type: "button", className: "btn btn-outline-secondary", "data-bs-dismiss": "modal", textContent: "Cancel" }),
-            el("button", { type: "submit", form: formId, className: "btn btn-brand", textContent: submitLabel })))));
+            submitBtn))));
     document.body.append(modalEl);
     const modal = new bootstrap.Modal(modalEl);
     form.onsubmit = async e => {

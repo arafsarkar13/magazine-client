@@ -16,8 +16,15 @@ async function api(path, method = "GET", body, anonymous = false) {
 }
 
 // Make an element. Text is always added safely.
+// data-*/aria-*/for are set as real attributes so Bootstrap and
+// assistive tech can see them; everything else is a DOM property.
 function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith("data-") || key.startsWith("aria-") || key === "for")
+      node.setAttribute(key, value);
+    else node[key] = value;
+  }
   node.append(...children);
   return node;
 }
