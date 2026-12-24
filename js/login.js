@@ -1,8 +1,17 @@
-const fields = ['email', 'password'];
-const inputs = fields.map(f => el("input", { className: "form-control mb-2", name: f, placeholder: f[0].toUpperCase() + f.slice(1), type: f === "name" ? "text" : f, required: true }));
-const form = el("form", { className: "col-md-5" }, ...inputs, el("button", { className: "btn btn-dark" }, "Log in"));
+const form = el("form", { className: "card p-3" });
+const email = el("input", { className: "form-control mb-3", name: "email", type: "email", required: true, placeholder: "Email", "aria-label": "Email" });
+const password = el("input", { className: "form-control mb-3", name: "password", type: "password", required: true, placeholder: "Password", "aria-label": "Password" });
+form.append(
+  el("div", { className: "mb-1" }, el("label", { className: "form-label", for: "login-email" }, "Email")), email,
+  el("div", { className: "mb-1" }, el("label", { className: "form-label", for: "login-password" }, "Password")), password,
+  el("button", { className: "btn btn-brand w-100" }, "Log in"));
+email.id = "login-email"; password.id = "login-password";
 form.onsubmit = e => {
   e.preventDefault();
-  run(async () => { await api("/auth/login", "POST", Object.fromEntries(new FormData(form))); location.href = "index.html"; });
+  run(async () => {
+    await api("/auth/login", "POST", { email: email.value, password: password.value });
+    location.href = "index.html";
+  });
 };
-content.append(form, link("Create an account", "register.html"));
+content.append(form,
+  el("p", { className: "mt-3" }, "No account? ", el("a", { href: "register.html" }, "Create one")));
