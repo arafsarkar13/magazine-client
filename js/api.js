@@ -21,27 +21,58 @@ function el(tag, props = {}, ...children) {
   node.append(...children);
   return node;
 }
-const button = (text, onclick) => el("button", { type: "button", className: "btn btn-sm btn-outline-dark me-2", textContent: text, onclick: () => run(onclick) });
-const link = (text, href) => el("a", { href, className: "me-3" }, text);
+const button = (text, onclick, className = "btn btn-sm btn-outline-dark me-2") =>
+  el("button", { type: "button", className, textContent: text, onclick: () => run(onclick) });
+const link = (text, href, className = "me-3") => el("a", { href, className }, text);
 const row = (...children) => el("div", { className: "border-bottom py-2" }, ...children);
 const money = n => "৳" + Number(n).toFixed(2);
 const content = document.getElementById("content");
-const run = async work => { try { await work(); } catch (e) { alert(e.message); } };
+const run = async work => { try { await work(); } catch (e) { toast(e.message, "danger"); } };
 
-const getCart = () => JSON.parse(localStorage.getItem("cart") || "[]");
-function addToCart(item) {
-  const cart = getCart();
-  if (!cart.some(c => c.issueId === item.issueId)) cart.push(item);
-  localStorage.setItem("cart", JSON.stringify(cart));
-  alert("Added to cart.");
+// Small toast instead of alert(). type: info | success | danger
+function toast(message, type = "info") {
+  let box = document.querySelector(".toast-container");
+  if (!box) {
+    box = el("div", { className: "toast-container position-fixed bottom-0 end-0 p-3" });
+    document.body.append(box);
+  }
+  const close = el("button", { type: "button", className: "btn-close btn-close-white me-2 m-auto", "aria-label": "Close" });
+  const t = el("div", { className: `toast align-items-center text-bg-${type}`, role: "status" },
+    el("div", { className: "d-flex" }, el("div", { className: "toast-body", textContent: message }), close));
+  box.append(t);
+  const bsToast = new bootstrap.Toast(t, { delay: 4000 });
+  close.onclick = () => bsToast.hide();
+  t.addEventListener("hidden.bs.toast", () => t.remove());
+  bsToast.show();
 }
 
-// Show Log out and Admin links when logged in.
-fetch("/api/auth/me").then(async res => {
-  if (!res.ok) return;
-  const me = await res.json();
-  const menu = document.querySelector("nav .d-flex");
-  menu.querySelector('[href="login.html"]').remove();
-  if (me.role === "Admin") menu.append(link("Admin", "admin.html"));
-  menu.append(button("Log out", async () => { await api("/auth/logout", "POST"); location.href = "index.html"; }));
-});
+// Promise-based confirm dialog instead of confirm().
+function confirmDialog(message, confirmText = "Delete", danger = true) {
+  return new Promise(resolve => {
+    const modalEl = el("div", { className: "modal fade", tabindex: "-1", "aria-hidden": "true" },
+      el("div", { className: "modal-dialog modal-dialog-centered" },
+        el("div", { className: "modal-content" },
+          el("div", { className: "modal-body py-4" }, el("p", { textContent: message })),
+          el("div", { className: "modal-footer" },
+            el("button", { type: "button", className: "btn btn-outline-secondary", textContent: "Cancel", onclick: () => done(false) }),
+            el("button", { type: "button", className: `btn ${danger ? "btn-danger" : "btn-primary"}`, textContent: confirmText, onclick: () => done(true) })))));
+    document.body.append(modalEl);
+    const modal = new bootstrap.Modal(modalEl);
+    const done = ok => { modal.hide(); resolve(ok); };
+    modalEl.addEventListener("hidden.bs.modal", () => { modalEl.remove(); resolve(false); });
+    modal.show();
+  });
+}
+
+const getCart = () => JSON.parse(localStorage.getItem("cart") || "[]");
+function saveCart(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  window.dispatchEvent(new Event("cartchanged"));
+}
+function addToCart(item) {
+  const cart = getCart();
+  if (cart.some(c => c.issueId === item.issueId)) { toast("Already in your cart.", "info"); return; }
+  cart.push(item);
+  saveCart(cart);
+  toast("Added to cart.", "success");
+}

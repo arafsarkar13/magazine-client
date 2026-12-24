@@ -1,2 +1,74 @@
-body { font-family: Georgia, serif; }
-.cover { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+/* Digital Magazine Store theme: paper, ink and crimson. Mobile first. */
+:root {
+  --brand: #8e2f3c;
+  --brand-dark: #6d232e;
+  --brand-soft: #f6e8e6;
+  --ink: #26221c;
+  --muted: #6f6a5e;
+  --paper: #f8f5ef;
+  --card: #fffdf9;
+  --line: #e6dfd2;
+  --gold: #c9a227;
+  --bs-primary: #8e2f3c;
+  --bs-primary-rgb: 142, 47, 60;
+  --bs-link-color: #8e2f3c;
+  --bs-link-hover-color: #6d232e;
+  --bs-body-bg: #f8f5ef;
+  --bs-body-color: #26221c;
+  --bs-border-color: #e6dfd2;
+}
+
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3, h4, .navbar-brand, .display-4, .display-5 { font-family: Georgia, "Times New Roman", serif; }
+
+/* Header */
+.site-header { background: var(--card); border-bottom: 1px solid var(--line); }
+.site-header .navbar-brand { color: var(--brand); font-weight: bold; font-size: 1.25rem; }
+.site-header .nav-link { color: var(--ink); }
+.site-header .nav-link:hover, .site-header .nav-link.active { color: var(--brand); }
+.cart-badge {
+  display: inline-block; min-width: 1.4rem; padding: 0 .3rem; margin-left: .2rem;
+  background: var(--brand); color: #fff; border-radius: 999px; font-size: .75rem; text-align: center;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand) 55%, #b0515c);
+  color: #fff; border-radius: 1rem; padding: 3rem 1.5rem; margin-bottom: 2rem;
+}
+.hero h1 { color: #fff; }
+.hero .lead { color: #f3e2df; }
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.btn-outline-brand { color: var(--brand); border-color: var(--brand); }
+.btn-outline-brand:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* Magazine / issue cards */
+.mag-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: .75rem;
+  padding: 1rem; height: 100%; transition: box-shadow .15s ease, transform .15s ease;
+}
+.mag-card:hover { box-shadow: 0 .5rem 1.25rem rgba(38, 34, 28, .12); transform: translateY(-2px); }
+.cover { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; border-radius: .5rem; background: var(--line); }
+.cover-issue { width: 72px; border-radius: .35rem; }
+
+/* Sections */
+.section-title { border-left: 4px solid var(--brand); padding-left: .75rem; margin: 2rem 0 1rem; }
+
+/* Footer */
+.site-footer { background: #2b2620; color: #d8d2c6; margin-top: 3rem; padding: 2rem 0 1rem; }
+.site-footer a { color: #d8d2c6; }
+.site-footer a:hover { color: #fff; }
+
+/* Stars */
+.stars { color: var(--gold); letter-spacing: .1em; }
+
+/* Admin tables */
+.table-admin th { white-space: nowrap; }
+
+/* Toasts sit above everything */
+.toast-container { z-index: 2000; }
+
+@media (min-width: 768px) {
+  .hero { padding: 4.5rem 3rem; }
+}

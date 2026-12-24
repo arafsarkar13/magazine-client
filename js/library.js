@@ -1,7 +1,19 @@
 run(async () => {
+  content.textContent = "Loading…";
   const items = await api("/library");
-  content.replaceChildren(...items.map(i => row(`${i.magazine}: ${i.title} `,
-    link("Read", `/api/library/${i.id}/file`),
-    i.downloadable ? link("Download", `/api/library/${i.id}/file?download=true`) : ""))));
-  if (!items.length) content.textContent = "You have no magazines yet. Buy an issue or get an all-access subscription.";
+  if (!items.length)
+    return content.replaceChildren(
+      el("p", { className: "text-muted" }, "Your library is empty. Buy an issue or get an all-access subscription."),
+      el("a", { className: "btn btn-brand me-2", href: "index.html" }, "Browse magazines"),
+      el("a", { className: "btn btn-outline-dark", href: "subscribe.html" }, "Subscribe"));
+
+  content.replaceChildren(el("div", { className: "table-responsive" },
+    el("table", { className: "table align-middle" },
+      el("thead", {}, el("tr", {}, el("th", {}, "Magazine"), el("th", {}, "Issue"), el("th", {}, ""))),
+      el("tbody", {}, ...items.map(i => el("tr", {},
+        el("td", {}, i.magazine),
+        el("td", {}, i.title),
+        el("td", { className: "text-end text-nowrap" },
+          el("a", { className: "btn btn-sm btn-brand me-1", href: `/api/library/${i.id}/file` }, "Read"),
+          i.downloadable ? el("a", { className: "btn btn-sm btn-outline-secondary", href: `/api/library/${i.id}/file?download=true` }, "Download") : ""))))))));
 });
