@@ -262,6 +262,10 @@ async function load() {
 
 run(async () => {
   content.textContent = "Loading…";
-  await load();
-  render();
+  try {
+    await load();
+    render();
+  } catch (e) {
+    content.replaceChildren(el("p", { className: "text-danger", textContent: e.message }));
+  }
 });
